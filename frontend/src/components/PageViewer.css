@@ -1,0 +1,209 @@
+.page-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.page-info {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.job-count {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zoom-controls button {
+  padding: 4px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.zoom-controls button:hover:not(:disabled) {
+  background: var(--code-bg);
+}
+
+.zoom-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zoom-level {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.viewport {
+  width: 100%;
+  /* max-height: 90vh; */
+  overflow: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+.image-wrapper {
+  position: relative;
+  line-height: 0;
+}
+
+.page-image {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.image-wrapper > .page-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+/* Overlays */
+
+.crop-overlay {
+  position: absolute;
+  pointer-events: none;
+}
+
+.crop-overlay.current {
+  border: 2px solid var(--accent);
+  background: rgba(170, 59, 255, 0.1);
+}
+
+.crop-overlay.queued {
+  border: 2px solid var(--border);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.crop-overlay.status-processing {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.crop-overlay.status-done {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.crop-overlay.status-error {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.crop-label {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.crop-overlay.status-done .crop-label {
+  background: #22c55e;
+}
+
+.crop-overlay.status-error .crop-label {
+  background: #ef4444;
+}
+
+/* Conferido marks on the base image */
+
+.confirm-mark-wrap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.confirm-mark-label {
+  color: #ff0000;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 4px;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+}
+
+.confirm-mark {
+  width: 14px;
+  height: 7px;
+  border-left: 3px solid #ff0000;
+  border-bottom: 3px solid #ff0000;
+  border-radius: 1px;
+  transform: rotate(-45deg);
+}
+
+/* Right-click context menu */
+
+.context-menu {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 180px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.context-menu button {
+  padding: 8px 12px;
+  font-size: 13px;
+  text-align: left;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.context-menu button:hover:not(:disabled) {
+  background: var(--code-bg);
+}
+
+.context-menu button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
