@@ -18,7 +18,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-client = genai.Client(api_key="AQ.Ab8RN6L2WzYREkRHRWY_NQbfBUCbHFHS550o6GUQJcuLExisTg")
+client = genai.Client(api_key="API_KEY")
 
 # Ordered fallback chain - tries the first, falls back on failure.
 MODEL_FALLBACK_CHAIN = [
